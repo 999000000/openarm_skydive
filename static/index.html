@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenArm · Skydive 双臂控制台</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script></head>
+<body class="theme-console">
+<header><div class="brand"><i></i>OpenArm <span>SKYDIVE</span></div><div id="link">正在连接控制台</div></header>
+<main class="console-shell">
+<aside class="joycon-left">
+<div><button data-act="yawL" class="bumper-btn">↺ L · Yaw 左转 15°/s</button>
+<div class="step">连续移动 <b id="speed">20 mm/s</b></div></div>
+<div class="pad">
+<button data-act="x+" class="dpad-btn up"><i>▲</i>+X 前</button>
+<button data-act="y+" class="dpad-btn west"><i>◀</i>+Y 左</button>
+<button id="stop">■ 停</button>
+<button data-act="y-" class="dpad-btn east"><i>▶</i>-Y 右</button>
+<button data-act="x-" class="dpad-btn down"><i>▼</i>-X 后</button>
+</div>
+<div class="home"><div class="pitch" title="仅转动 J7，指尖随手腕移动"><button data-act="pitchDown" class="bumper-btn">J7 低头 ↓</button><button data-act="pitchUp" class="bumper-btn">J7 抬头 ↑</button></div><button data-act="home" class="bumper-btn">⌂ 回到观察位</button></div>
+</aside>
+<section class="screen-bezel">
+<div id="banner"><strong id="status">等待连接</strong><div id="tcp"></div><b id="badge"></b></div>
+<div id="screens"></div>
+<footer><span id="msg"></span><span id="hz"></span></footer>
+</section>
+<aside class="joycon-right">
+<div><button data-act="yawR" class="bumper-btn">R · Yaw 右转 15°/s ↻</button>
+<div class="switch"><button data-act="left">左臂 <small>can1</small></button><button data-act="right">右臂 <small>can0</small></button></div></div>
+<div class="diamond">
+<button data-act="z+" class="abxy-btn up">+Z<br>升</button>
+<button data-act="open" class="abxy-btn west">张开<br>夹爪</button>
+<button data-act="grasp" class="abxy-btn east">智能抓取<br>60%</button>
+<button data-act="z-" class="abxy-btn down">-Z<br>降</button>
+</div>
+<div class="lamp"><small>GRIP · 60%</small><strong id="lamp">未连接</strong></div>
+</aside>
+</main>
+<details>
+<summary>⚙　人工设置栏 <span id="summary"></span></summary>
+<div class="settings">
+<div class="row"><b>双臂控制</b>
+<button data-act="connect">连接双臂</button><button data-act="enable">使能双臂</button>
+<button data-act="disable">双臂回零合爪并失能</button><button data-act="teach">开启零重力拖动</button>
+<button data-act="save">保存当前双臂为观察位</button></div>
+<div class="row"><b>控制参数</b><label><input type="checkbox" id="friction"> 摩擦补偿</label>
+<label>最大匀速 (mm/s) <input type="number" id="mm" min="5" max="60"></label>
+<label>刚度档位 <select id="stiffness"><option value="soft">柔和</option><option value="medium" selected>偏硬(默认)</option><option value="high">官方高刚度</option></select></label>
+<span>TCP 工具系 (mm)</span>
+<label>dx <input type="number" id="dx"></label>
+<label>dy <input type="number" id="dy"></label>
+<label>dz <input type="number" id="dz"></label>
+<button id="apply">保存参数</button></div>
+<div class="row"><b>相机管理</b><button id="scan">扫描相机</button><button id="bind">保存相机绑定与角度</button><span id="scanMsg"></span></div>
+<div id="devices"></div>
+</div>
+</details>
+</body></html>

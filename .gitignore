@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.log
+*.tmp
+config.yaml.tmp
+log_local/
+.DS_Store

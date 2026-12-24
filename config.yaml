@@ -1,0 +1,61 @@
+hardware:
+  right: can0
+  left: can1
+  config: openarm_pedestal
+  recv_us: 4000
+  feedback_timeout: 0.1
+render:
+  width: 800
+  height: 600
+  fps: 20
+  jpeg_quality: 82
+speed_mm_s: 20
+stiffness: medium
+offset:
+- 0
+- 0
+- 40
+friction: false
+soft_margin: 0.01
+observation:
+  right:
+  - -0.13599603265430638
+  - 0.7169832913710241
+  - -0.7986190585183497
+  - 0.7471198596169994
+  - -0.09021896696421727
+  - 0.1741435873960473
+  - 1.252193484397651
+  left:
+  - 0.6425955596246293
+  - -0.24700541695277423
+  - 0.09098191805905209
+  - 1.1255436026550694
+  - -0.13065537499046265
+  - -0.10433356221866141
+  - -0.738345922026399
+cameras:
+  global:
+    backend: zed
+    device: null
+    width: 1280
+    height: 720
+    fps: 30.0
+    rotation: 0
+    eye: left
+  right_wrist:
+    backend: usb
+    device: null
+    width: 640
+    height: 480
+    fps: 30.0
+    rotation: 180
+    eye: left
+  left_wrist:
+    backend: usb
+    device: null
+    width: 640
+    height: 480
+    fps: 30.0
+    rotation: 180
+    eye: left

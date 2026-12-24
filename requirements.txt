@@ -1,0 +1,13 @@
+openarm_driver==0.5.1
+openarm_can==1.4.1
+openarm_control==0.6.0
+daqp>=0.8.2
+mujoco==3.12.0
+numpy
+scipy
+pyyaml
+fastapi
+uvicorn
+websockets
+opencv-python
+httpx
