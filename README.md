@@ -4,6 +4,8 @@
 
 A handheld-console-style web controller for the **OpenArm v1.0** bimanual robotic arm, built for browser-based teleoperation and real-time computer-use agents (such as OpenAI Skydive). Connects directly over SocketCAN with no ROS 2 required.
 
+![OpenArm Skydive Console UI](docs/console_ui.png)
+
 ---
 
 ## 核心特性
